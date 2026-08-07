@@ -49,6 +49,7 @@ Ajustes → Dispositivos y servicios → Añadir integración → **Orbegozo IR*
 | Emisor IR | La entidad `remote` que emite |
 | Subdispositivo en el emisor | El `device` de `remote.send_command` |
 | Interruptor de corriente | El interruptor de pared, opcional |
+| Espera tras dar corriente | Segundos antes de mandar el infrarrojo |
 | Apagar la luz al encender solo el ventilador | Ver más abajo |
 | Los seis comandos | Deben coincidir exactamente con los guardados |
 
@@ -84,9 +85,11 @@ manda infrarrojos: solo actualiza el estado, porque no habría a quién mandarlo
 
 ## Ajustes finos
 
-`MASTER_BOOT_DELAY` en `const.py` es la espera tras dar corriente antes de
-mandar infrarrojos, segundo y medio por defecto. Súbelo si tu lámpara tarda más
-en arrancar.
+**Espera tras dar corriente**: segundo y medio por defecto. Es lo que tarda la
+electrónica de la lámpara en arrancar y poder escuchar. Si al pedir algo con el
+interruptor apagado la lámpara enciende pero ignora el comando, súbelo; si
+tarda de más en reaccionar, bájalo. Se cambia desde **Configurar**, sin tocar
+ficheros y sin perderlo en la siguiente actualización.
 
 ## Licencia
 

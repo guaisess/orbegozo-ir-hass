@@ -9,6 +9,7 @@
           "remote_entity": "Emisor IR",
           "ir_device": "Subdispositivo en el emisor",
           "master_entity": "Interruptor de corriente (opcional)",
+          "master_boot_delay": "Espera tras dar corriente (s)",
           "cmd_light_on": "Comando: encender luz",
           "cmd_light_off": "Comando: apagar luz",
           "cmd_fan_off": "Comando: parar ventilador",
@@ -16,6 +17,9 @@
           "cmd_fan_med": "Comando: velocidad media",
           "cmd_fan_max": "Comando: velocidad máxima",
           "light_off_with_fan": "Apagar la luz al encender solo el ventilador"
+        },
+        "data_description": {
+          "master_boot_delay": "Lo que tarda la lámpara en arrancar y poder escuchar el infrarrojo. Súbelo si al encenderla desde el interruptor el primer comando se pierde."
         }
       }
     }
@@ -28,6 +32,7 @@
           "remote_entity": "Emisor IR",
           "ir_device": "Subdispositivo en el emisor",
           "master_entity": "Interruptor de corriente (opcional)",
+          "master_boot_delay": "Espera tras dar corriente (s)",
           "cmd_light_on": "Comando: encender luz",
           "cmd_light_off": "Comando: apagar luz",
           "cmd_fan_off": "Comando: parar ventilador",
@@ -35,6 +40,9 @@
           "cmd_fan_med": "Comando: velocidad media",
           "cmd_fan_max": "Comando: velocidad máxima",
           "light_off_with_fan": "Apagar la luz al encender solo el ventilador"
+        },
+        "data_description": {
+          "master_boot_delay": "Lo que tarda la lámpara en arrancar y poder escuchar el infrarrojo. Súbelo si al encenderla desde el interruptor el primer comando se pierde."
         }
       }
     }

@@ -9,6 +9,7 @@
           "remote_entity": "IR blaster",
           "ir_device": "Subdevice on the blaster",
           "master_entity": "Mains switch (optional)",
+          "master_boot_delay": "Delay after powering on (s)",
           "cmd_light_on": "Command: light on",
           "cmd_light_off": "Command: light off",
           "cmd_fan_off": "Command: stop fan",
@@ -16,6 +17,9 @@
           "cmd_fan_med": "Command: medium speed",
           "cmd_fan_max": "Command: high speed",
           "light_off_with_fan": "Turn the light off when only the fan is requested"
+        },
+        "data_description": {
+          "master_boot_delay": "How long the lamp takes to boot and start listening for infrared. Increase it if the first command is lost when it powers up."
         }
       }
     }
@@ -28,6 +32,7 @@
           "remote_entity": "IR blaster",
           "ir_device": "Subdevice on the blaster",
           "master_entity": "Mains switch (optional)",
+          "master_boot_delay": "Delay after powering on (s)",
           "cmd_light_on": "Command: light on",
           "cmd_light_off": "Command: light off",
           "cmd_fan_off": "Command: stop fan",
@@ -35,6 +40,9 @@
           "cmd_fan_med": "Command: medium speed",
           "cmd_fan_max": "Command: high speed",
           "light_off_with_fan": "Turn the light off when only the fan is requested"
+        },
+        "data_description": {
+          "master_boot_delay": "How long the lamp takes to boot and start listening for infrared. Increase it if the first command is lost when it powers up."
         }
       }
     }

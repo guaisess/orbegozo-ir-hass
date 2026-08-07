@@ -14,12 +14,13 @@ from homeassistant.helpers.event import async_track_state_change_event
 from .const import (
     CONF_IR_DEVICE,
     CONF_LIGHT_OFF_WITH_FAN,
+    CONF_MASTER_BOOT_DELAY,
     CONF_MASTER_ENTITY,
     CONF_REMOTE_ENTITY,
     DEFAULT_COMMANDS,
     DEFAULT_IR_DEVICE,
     DEFAULT_LIGHT_OFF_WITH_FAN,
-    MASTER_BOOT_DELAY,
+    DEFAULT_MASTER_BOOT_DELAY,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -68,6 +69,16 @@ class OrbegozoController:
     def light_off_with_fan(self) -> bool:
         """Apagar la luz cuando el ventilador ha tenido que dar corriente."""
         return bool(self._opt(CONF_LIGHT_OFF_WITH_FAN, DEFAULT_LIGHT_OFF_WITH_FAN))
+
+    @property
+    def master_boot_delay(self) -> float:
+        """Espera tras dar corriente antes de mandar el infrarrojo."""
+        try:
+            return float(
+                self._opt(CONF_MASTER_BOOT_DELAY, DEFAULT_MASTER_BOOT_DELAY)
+            )
+        except (TypeError, ValueError):
+            return DEFAULT_MASTER_BOOT_DELAY
 
     def command(self, key: str) -> str:
         return self._opt(key, DEFAULT_COMMANDS[key])
@@ -137,14 +148,19 @@ class OrbegozoController:
         """
         powered_on = False
         if not self.master_is_on and self.master_entity:
-            _LOGGER.debug("Maestro apagado, encendiéndolo antes de mandar IR")
+            delay = self.master_boot_delay
+            _LOGGER.debug(
+                "Maestro apagado, encendiéndolo y esperando %.1f s antes del IR",
+                delay,
+            )
             await self.hass.services.async_call(
                 "homeassistant",
                 "turn_on",
                 {"entity_id": self.master_entity},
                 blocking=True,
             )
-            await asyncio.sleep(MASTER_BOOT_DELAY)
+            if delay > 0:
+                await asyncio.sleep(delay)
             powered_on = True
 
         command = self.command(command_key)

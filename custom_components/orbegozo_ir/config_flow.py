@@ -25,13 +25,17 @@ from .const import (
     CONF_CMD_LIGHT_ON,
     CONF_IR_DEVICE,
     CONF_LIGHT_OFF_WITH_FAN,
+    CONF_MASTER_BOOT_DELAY,
     CONF_MASTER_ENTITY,
     CONF_REMOTE_ENTITY,
     DEFAULT_COMMANDS,
     DEFAULT_IR_DEVICE,
     DEFAULT_LIGHT_OFF_WITH_FAN,
+    DEFAULT_MASTER_BOOT_DELAY,
     DEFAULT_NAME,
     DOMAIN,
+    MAX_MASTER_BOOT_DELAY,
+    MIN_MASTER_BOOT_DELAY,
 )
 
 
@@ -51,6 +55,20 @@ def _base_schema(defaults: dict[str, Any]) -> vol.Schema:
                 CONF_MASTER_ENTITY, default=defaults.get(CONF_MASTER_ENTITY, "")
             ): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain=["light", "switch"])
+            ),
+            vol.Required(
+                CONF_MASTER_BOOT_DELAY,
+                default=defaults.get(
+                    CONF_MASTER_BOOT_DELAY, DEFAULT_MASTER_BOOT_DELAY
+                ),
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=MIN_MASTER_BOOT_DELAY,
+                    max=MAX_MASTER_BOOT_DELAY,
+                    step=0.1,
+                    mode=selector.NumberSelectorMode.BOX,
+                    unit_of_measurement="s",
+                )
             ),
             vol.Required(
                 CONF_LIGHT_OFF_WITH_FAN,
