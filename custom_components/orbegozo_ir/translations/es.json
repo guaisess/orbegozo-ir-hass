@@ -46,5 +46,27 @@
         }
       }
     }
+  },
+  "entity": {
+    "button": {
+      "cmd_light_on": {
+        "name": "Encender luz"
+      },
+      "cmd_light_off": {
+        "name": "Apagar luz"
+      },
+      "cmd_fan_off": {
+        "name": "Parar ventilador"
+      },
+      "cmd_fan_min": {
+        "name": "Ventilador mínimo"
+      },
+      "cmd_fan_med": {
+        "name": "Ventilador medio"
+      },
+      "cmd_fan_max": {
+        "name": "Ventilador máximo"
+      }
+    }
   }
 }

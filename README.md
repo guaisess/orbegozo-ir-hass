@@ -59,8 +59,20 @@ Todo es modificable después desde **Configurar**, sin reinstalar.
 
 ## Cómo se comporta
 
-Crea un dispositivo con dos entidades: una luz de encendido y apagado, y un
-ventilador de tres velocidades.
+Crea un dispositivo con dos entidades de uso diario, una luz de encendido y
+apagado y un ventilador de tres velocidades, más seis botones con los comandos
+sueltos del mando:
+
+```
+Encender luz      Apagar luz        Parar ventilador
+Ventilador mínimo Ventilador medio  Ventilador máximo
+```
+
+Los botones mandan el mismo infrarrojo que la luz y el ventilador, y ajustan el
+estado igual que ellos: pulsar *Ventilador medio* deja el ventilador marcado a
+media velocidad. Sirven para automatizaciones, para el mando por voz y para
+repetir un comando cuando alguien ha usado el mando físico y el aparato se ha
+quedado descolgado de lo que Home Assistant cree.
 
 **Con interruptor de corriente configurado:**
 

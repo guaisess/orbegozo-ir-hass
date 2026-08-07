@@ -12,6 +12,9 @@ from homeassistant.core import Event, EventStateChangedData, HomeAssistant, call
 from homeassistant.helpers.event import async_track_state_change_event
 
 from .const import (
+    CONF_CMD_FAN_OFF,
+    CONF_CMD_LIGHT_OFF,
+    CONF_CMD_LIGHT_ON,
     CONF_IR_DEVICE,
     CONF_LIGHT_OFF_WITH_FAN,
     CONF_MASTER_BOOT_DELAY,
@@ -21,6 +24,8 @@ from .const import (
     DEFAULT_IR_DEVICE,
     DEFAULT_LIGHT_OFF_WITH_FAN,
     DEFAULT_MASTER_BOOT_DELAY,
+    FAN_SPEEDS,
+    OFF_COMMANDS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -176,6 +181,47 @@ class OrbegozoController:
         )
         _LOGGER.debug("Enviado '%s' por %s", command, self.remote_entity)
         return powered_on
+
+    async def async_run_command(self, command_key: str) -> None:
+        """Manda un comando y deja el estado asumido acorde con él.
+
+        Es el único camino por el que sale un infrarrojo. Luz, ventilador y
+        botones pasan por aquí para que los tres se comporten igual y para
+        que pulsar un comando suelto no descuadre el estado.
+        """
+        if command_key in OFF_COMMANDS and not self.master_is_on:
+            # Sin corriente ya está apagado. Mandarlo obligaría a encender el
+            # interruptor de pared para apagar algo que no está encendido.
+            if command_key == CONF_CMD_LIGHT_OFF:
+                self.light_on = False
+            else:
+                self.fan_level = 0
+            self.notify()
+            return
+
+        powered_on = await self.async_send(command_key)
+
+        if command_key == CONF_CMD_LIGHT_ON:
+            self.light_on = True
+            if powered_on:
+                # Al recibir tensión el ventilador arranca parado.
+                self.fan_level = 0
+        elif command_key == CONF_CMD_LIGHT_OFF:
+            self.light_on = False
+        elif command_key == CONF_CMD_FAN_OFF:
+            self.fan_level = 0
+        else:
+            self.fan_level = FAN_SPEEDS.index(command_key) + 1
+            if powered_on:
+                # Al dar corriente la lámpara enciende su luz sola. Si solo se
+                # pedía ventilador, la apagamos.
+                if self.light_off_with_fan:
+                    await self.async_send(CONF_CMD_LIGHT_OFF)
+                    self.light_on = False
+                else:
+                    self.light_on = True
+
+        self.notify()
 
     async def async_turn_master_off(self) -> None:
         """Corta la corriente. Apaga luz y ventilador de golpe."""

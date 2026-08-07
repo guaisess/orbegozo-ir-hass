@@ -17,7 +17,6 @@ from homeassistant.util.percentage import (
 from . import OrbegozoConfigEntry
 from .const import (
     CONF_CMD_FAN_OFF,
-    CONF_CMD_LIGHT_OFF,
     DOMAIN,
     FAN_SPEEDS,
     MANUFACTURER,
@@ -97,31 +96,11 @@ class OrbegozoFan(FanEntity, RestoreEntity):
         await self.async_set_percentage(percentage)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        # Sin corriente ya está parado: mandar el comando obligaría a encender
-        # el interruptor de pared para parar algo que no está girando.
-        if not self._controller.master_is_on:
-            self._controller.fan_level = 0
-            self._controller.notify()
-            return
-        await self._controller.async_send(CONF_CMD_FAN_OFF)
-        self._controller.fan_level = 0
-        self._controller.notify()
+        await self._controller.async_run_command(CONF_CMD_FAN_OFF)
 
     async def async_set_percentage(self, percentage: int) -> None:
         if percentage == 0:
             await self.async_turn_off()
             return
         speed = percentage_to_ordered_list_item(FAN_SPEEDS, percentage)
-        powered_on = await self._controller.async_send(speed)
-        self._controller.fan_level = FAN_SPEEDS.index(speed) + 1
-
-        if powered_on:
-            # Al dar corriente la lámpara enciende su luz sola. Si solo se
-            # pedía ventilador, la apagamos.
-            if self._controller.light_off_with_fan:
-                await self._controller.async_send(CONF_CMD_LIGHT_OFF)
-                self._controller.light_on = False
-            else:
-                self._controller.light_on = True
-
-        self._controller.notify()
+        await self._controller.async_run_command(speed)

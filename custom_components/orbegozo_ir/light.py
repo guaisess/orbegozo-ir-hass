@@ -59,21 +59,7 @@ class OrbegozoLight(LightEntity, RestoreEntity):
         return self._controller.light_on and self._controller.master_is_on
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        # Si venía sin corriente, la lámpara enciende su luz sola al recibir
-        # tensión y el comando solo lo confirma; el ventilador arranca parado.
-        powered_on = await self._controller.async_send(CONF_CMD_LIGHT_ON)
-        self._controller.light_on = True
-        if powered_on:
-            self._controller.fan_level = 0
-        self._controller.notify()
+        await self._controller.async_run_command(CONF_CMD_LIGHT_ON)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        # Sin corriente ya está apagada: mandar el comando obligaría a encender
-        # el interruptor de pared para apagar algo que no está encendido.
-        if not self._controller.master_is_on:
-            self._controller.light_on = False
-            self._controller.notify()
-            return
-        await self._controller.async_send(CONF_CMD_LIGHT_OFF)
-        self._controller.light_on = False
-        self._controller.notify()
+        await self._controller.async_run_command(CONF_CMD_LIGHT_OFF)

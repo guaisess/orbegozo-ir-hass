@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "orbegozo_ir"
-PLATFORMS: Final = ["light", "fan"]
+PLATFORMS: Final = ["light", "fan", "button"]
 
 # --- Opciones de configuración ---------------------------------------------
 CONF_REMOTE_ENTITY: Final = "remote_entity"
@@ -45,6 +45,29 @@ DEFAULT_COMMANDS: Final = {
 # Velocidades ordenadas de menor a mayor. El orden importa: define el mapeo
 # de porcentajes que usa Home Assistant (33 / 67 / 100).
 FAN_SPEEDS: Final = [CONF_CMD_FAN_MIN, CONF_CMD_FAN_MED, CONF_CMD_FAN_MAX]
+
+# Los seis comandos, en el orden en que se muestran como botones.
+ALL_COMMANDS: Final = [
+    CONF_CMD_LIGHT_ON,
+    CONF_CMD_LIGHT_OFF,
+    CONF_CMD_FAN_OFF,
+    CONF_CMD_FAN_MIN,
+    CONF_CMD_FAN_MED,
+    CONF_CMD_FAN_MAX,
+]
+
+# Comandos que no tiene sentido mandar sin corriente: no hay nada encendido
+# que apagar, y mandarlos obligaría a dar tensión para no conseguir nada.
+OFF_COMMANDS: Final = {CONF_CMD_LIGHT_OFF, CONF_CMD_FAN_OFF}
+
+BUTTON_ICONS: Final = {
+    CONF_CMD_LIGHT_ON: "mdi:lightbulb-on",
+    CONF_CMD_LIGHT_OFF: "mdi:lightbulb-off",
+    CONF_CMD_FAN_OFF: "mdi:fan-off",
+    CONF_CMD_FAN_MIN: "mdi:fan-speed-1",
+    CONF_CMD_FAN_MED: "mdi:fan-speed-2",
+    CONF_CMD_FAN_MAX: "mdi:fan-speed-3",
+}
 
 MANUFACTURER: Final = "Orbegozo"
 MODEL: Final = "Lámpara ventilador (IR)"

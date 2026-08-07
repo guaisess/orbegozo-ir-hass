@@ -46,5 +46,27 @@
         }
       }
     }
+  },
+  "entity": {
+    "button": {
+      "cmd_light_on": {
+        "name": "Light on"
+      },
+      "cmd_light_off": {
+        "name": "Light off"
+      },
+      "cmd_fan_off": {
+        "name": "Stop fan"
+      },
+      "cmd_fan_min": {
+        "name": "Fan low"
+      },
+      "cmd_fan_med": {
+        "name": "Fan medium"
+      },
+      "cmd_fan_max": {
+        "name": "Fan high"
+      }
+    }
   }
 }
