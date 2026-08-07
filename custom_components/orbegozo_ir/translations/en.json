@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Orbegozo ceiling fan light",
+        "description": "Command names must match exactly the ones learned by the IR blaster.",
+        "data": {
+          "name": "Device name",
+          "remote_entity": "IR blaster",
+          "ir_device": "Subdevice on the blaster",
+          "master_entity": "Mains switch (optional)",
+          "cmd_light_on": "Command: light on",
+          "cmd_light_off": "Command: light off",
+          "cmd_fan_off": "Command: stop fan",
+          "cmd_fan_min": "Command: low speed",
+          "cmd_fan_med": "Command: medium speed",
+          "cmd_fan_max": "Command: high speed",
+          "light_off_with_fan": "Turn the light off when only the fan is requested"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lamp settings",
+        "data": {
+          "remote_entity": "IR blaster",
+          "ir_device": "Subdevice on the blaster",
+          "master_entity": "Mains switch (optional)",
+          "cmd_light_on": "Command: light on",
+          "cmd_light_off": "Command: light off",
+          "cmd_fan_off": "Command: stop fan",
+          "cmd_fan_min": "Command: low speed",
+          "cmd_fan_med": "Command: medium speed",
+          "cmd_fan_max": "Command: high speed",
+          "light_off_with_fan": "Turn the light off when only the fan is requested"
+        }
+      }
+    }
+  }
+}

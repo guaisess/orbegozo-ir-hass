@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lámpara ventilador Orbegozo",
+        "description": "Los nombres de comando deben coincidir exactamente con los guardados en el emisor IR.",
+        "data": {
+          "name": "Nombre del dispositivo",
+          "remote_entity": "Emisor IR",
+          "ir_device": "Subdispositivo en el emisor",
+          "master_entity": "Interruptor de corriente (opcional)",
+          "cmd_light_on": "Comando: encender luz",
+          "cmd_light_off": "Comando: apagar luz",
+          "cmd_fan_off": "Comando: parar ventilador",
+          "cmd_fan_min": "Comando: velocidad mínima",
+          "cmd_fan_med": "Comando: velocidad media",
+          "cmd_fan_max": "Comando: velocidad máxima",
+          "light_off_with_fan": "Apagar la luz al encender solo el ventilador"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ajustes de la lámpara",
+        "data": {
+          "remote_entity": "Emisor IR",
+          "ir_device": "Subdispositivo en el emisor",
+          "master_entity": "Interruptor de corriente (opcional)",
+          "cmd_light_on": "Comando: encender luz",
+          "cmd_light_off": "Comando: apagar luz",
+          "cmd_fan_off": "Comando: parar ventilador",
+          "cmd_fan_min": "Comando: velocidad mínima",
+          "cmd_fan_med": "Comando: velocidad media",
+          "cmd_fan_max": "Comando: velocidad máxima",
+          "light_off_with_fan": "Apagar la luz al encender solo el ventilador"
+        }
+      }
+    }
+  }
+}
