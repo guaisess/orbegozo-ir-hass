@@ -1,3 +1,5 @@
+<img src="icon.png" alt="" width="112" align="right">
+
 # Orbegozo IR — lámpara con ventilador para Home Assistant
 
 Integración local que agrupa la luz y el ventilador de una lámpara de techo
